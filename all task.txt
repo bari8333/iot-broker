@@ -1,0 +1,32 @@
+start zookeeper by
+cd C:\kafka
+.\bin\windows\zookeeper-server-start.bat .\config\zookeeper.properties
+
+start kafkabroker by
+cd C:\kafka
+.\bin\windows\kafka-server-start.bat .\config\server.properties
+
+1. Write the commands create a Kafka topic named sensor_data with 3 partitions. 
+ANS     .\bin\windows\kafka-topics.bat --create --topic sensor_data --partitions 3 --replication-factor 1 --bootstrap-server localhost:9092
+
+2. Show how you would publish a message "humidity=65" to the sensor_data topic using the Kafka console producer. 
+ANS     .\bin\windows\kafka-console-producer.bat --topic sensor_data --bootstrap-server localhost:9092
+        >humidity=65
+
+3. Practical: Write the command to consume messages from the sensor_data topic in real-time.
+ANS     .\bin\windows\kafka-console-consumer.bat --topic sensor_data --bootstrap-server localhost:9092
+
+4. Show how to create a topic home/ livingroom/temp and subscribe to it with one device, while another device publishes data.
+ANS    1 (topic create)                 .\bin\windows\kafka-topics.bat --create --topic home.livingroom.temp --partitions 1 --replication-factor 1 --bootstrap-server localhost:9092
+       2 (subscribe in one teriminal)   .\bin\windows\kafka-console-consumer.bat --topic home.livingroom.temp --bootstrap-server localhost:9092
+       3(publish in another teriminal)  .\bin\windows\kafka-console-producer.bat --topic home.livingroom.temp --bootstrap-server localhost:9092
+                                        >temperature=28
+                                        >temperature=29
+                                        >temperature30
+
+5. Two loT simulators send data (temperature + light intensity). Show how one consumer aggregates the data and prints it in JSON format.
+    1 (topic already created).\bin\windows\kafka-topics.bat --create --topic sensor_data --partitions 3 --replication-factor 1 --bootstrap-server localhost:9092
+    2 set virtual envirment and install necessary liberary(kafka-python)
+    3 create tem.py for creating temperature data between 20 to 30
+    4 create lih.py for creating light intensity data between 80 to 150
+    5 create aggr.py for aggregates the data and prints it in JSON format
